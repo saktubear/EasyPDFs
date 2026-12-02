@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EasyPDF – Complete PDF Maker & Compressor</title>
+  <meta name="description" content="Create, compress, scan, and manage your PDFs easily. Free, fast, and 100% on-device privacy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Material Symbols Icons -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <!-- pdf-lib and JSZip for client-side PDF and DOCX processing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="light">
+  <div class="app-container">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-icon">
+          <span class="material-symbols-rounded">picture_as_pdf</span>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">EasyPDF</span>
+          <span class="brand-tag">WEB & PC</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-tab="home">
+          <span class="material-symbols-rounded">home</span>
+          <span>Home</span>
+        </button>
+        <button class="nav-btn" data-tab="mypdfs">
+          <span class="material-symbols-rounded">folder_open</span>
+          <span>My PDFs</span>
+          <span class="badge" id="sidebarDocCount">0</span>
+        </button>
+        <button class="nav-btn" data-tab="tools">
+          <span class="material-symbols-rounded">grid_view</span>
+          <span>PDF Tools</span>
+        </button>
+        <button class="nav-btn" data-tab="settings">
+          <span class="material-symbols-rounded">settings</span>
+          <span>Settings</span>
+        </button>
+
+        <a href="easypdf.apk" download="EasyPDF.apk" class="sidebar-apk-card">
+          <span class="material-symbols-rounded apk-icon">android</span>
+          <div>
+            <strong>Get Android App</strong>
+            <p>Download APK (24 MB)</p>
+          </div>
+          <span class="material-symbols-rounded download-icon">download</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="privacy-pill">
+          <span class="material-symbols-rounded">verified_user</span>
+          <span>100% On-Device</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Bar for Mobile & Desktop -->
+      <header class="topbar">
+        <div class="mobile-logo">
+          <div class="logo-icon sm">
+            <span class="material-symbols-rounded">picture_as_pdf</span>
+          </div>
+          <span class="brand-name">EasyPDF</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle theme">
+            <span class="material-symbols-rounded">dark_mode</span>
+          </button>
+          <a href="easypdf.apk" download="EasyPDF.apk" class="btn btn-apk sm" title="Download installable Android APK">
+            <span class="material-symbols-rounded">android</span>
+            <span>Download APK (24 MB)</span>
+          </a>
+          <button class="btn btn-primary sm" onclick="switchView('compress')">
+            <span class="material-symbols-rounded">compress</span>
+            <span>Compress PDF</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- TAB 1: HOME -->
+      <section id="tab-home" class="tab-pane active">
+        <!-- Hero Banner -->
+        <div class="hero-card">
+          <div class="hero-content">
+            <div class="hero-tags">
+              <span class="tag">ANDROID & WEB</span>
+              <span class="tag secure">100% PRIVATE</span>
+            </div>
+            <h1>Create, compress and manage your PDFs easily.</h1>
+            <p>Production-ready document utilities right in your browser or installable on your Android phone. All conversions, compressions, and operations happen securely 100% on-device.</p>
+            <div class="hero-actions">
+              <a href="easypdf.apk" download="EasyPDF.apk" class="btn-apk-hero">
+                <span class="material-symbols-rounded">android</span>
+                <div class="apk-btn-text">
+                  <span class="sub">Android App (APK)</span>
+                  <span class="main">Download App (24 MB)</span>
+                </div>
+              </a>
+              <button class="btn btn-white" onclick="switchView('compress')">
+                <span class="material-symbols-rounded">speed</span>
+                <span>Compress to Under 2 MB</span>
+              </button>
+              <button class="btn btn-outline-white" onclick="switchView('imageToPdf')">
+                <span class="material-symbols-rounded">add_photo_alternate</span>
+                <span>Images to PDF</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Android App Showcase & Direct Download -->
+        <div class="app-download-showcase">
+          <div class="showcase-info">
+            <span class="showcase-badge">
+              <span class="material-symbols-rounded">android</span>
+              <span>NATIVE ANDROID EDITION AVAILABLE</span>
+            </span>
+            <h2>Install EasyPDF on your Android Phone or Tablet</h2>
+            <p>Get instant camera document scanning, modern photo gallery picker, Android native sharing (WhatsApp, Gmail, Bluetooth), Room database offline storage, and one-click Under 2 MB compression on the go.</p>
+
+            <div class="showcase-features">
+              <div class="feat-item">
+                <span class="material-symbols-rounded">photo_camera</span>
+                <span>Multi-Page Camera Scanner</span>
+              </div>
+              <div class="feat-item">
+                <span class="material-symbols-rounded">speed</span>
+                <span>One-Click &lt; 2 MB Compression</span>
+              </div>
+              <div class="feat-item">
+                <span class="material-symbols-rounded">share</span>
+                <span>Native Android Share Sheet</span>
+              </div>
+              <div class="feat-item">
+                <span class="material-symbols-rounded">wifi_off</span>
+                <span>100% Offline & Private</span>
+              </div>
+            </div>
+
+            <div class="showcase-actions">
+              <a href="easypdf.apk" download="EasyPDF.apk" class="btn btn-apk">
+                <span class="material-symbols-rounded">download</span>
+                <span>Download EasyPDF APK (24 MB)</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="install-guide-card">
+            <h4>
+              <span class="material-symbols-rounded">help_outline</span>
+              <span>Quick Install Guide (3 Steps)</span>
+            </h4>
+            <ol class="install-steps">
+              <li>
+                <span class="step-num">1</span>
+                <div><strong>Download APK:</strong> Tap the button to download <code>EasyPDF.apk</code> directly.</div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div><strong>Open File:</strong> Tap the download notification or locate it in your Downloads folder.</div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div><strong>Install & Enjoy:</strong> Allow install from unknown sources if prompted, and launch the app!</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 6 Main Actions Grid -->
+        <div class="section-header">
+          <h2>Core Actions</h2>
+        </div>
+        <div class="core-grid">
+          <div class="action-card" onclick="switchView('imageToPdf')">
+            <div class="action-icon blue">
+              <span class="material-symbols-rounded">add_circle</span>
+            </div>
+            <h3>Create PDF</h3>
+            <p>From images, photos, or custom layouts</p>
+          </div>
+
+          <div class="action-card" onclick="triggerWebCamera()">
+            <div class="action-icon teal">
+              <span class="material-symbols-rounded">photo_camera</span>
+            </div>
+            <h3>Scan with Camera</h3>
+            <p>Use webcam to capture document pages</p>
+          </div>
+
+          <div class="action-card" onclick="switchView('imageToPdf')">
+            <div class="action-icon purple">
+              <span class="material-symbols-rounded">image</span>
+            </div>
+            <h3>Images to PDF</h3>
+            <p>JPG, PNG, WebP to clean A4/Letter</p>
+          </div>
+
+          <div class="action-card" onclick="switchView('wordToPdf')">
+            <div class="action-icon navy">
+              <span class="material-symbols-rounded">description</span>
+            </div>
+            <h3>Word to PDF</h3>
+            <p>Genuine DOC and DOCX converter</p>
+          </div>
+
+          <div class="action-card highlight" onclick="switchView('compress')">
+            <span class="card-badge">&lt; 2 MB</span>
+            <div class="action-icon green">
+              <span class="material-symbols-rounded">compress</span>
+            </div>
+            <h3>Compress PDF</h3>
+            <p>One-click size reduction algorithm</p>
+          </div>
+
+          <div class="action-card" onclick="openToolAction('merge')">
+            <div class="action-icon orange">
+              <span class="material-symbols-rounded">call_merge</span>
+            </div>
+            <h3>Merge PDFs</h3>
+            <p>Combine multiple documents into one</p>
+          </div>
+        </div>
+
+        <!-- Quick Access to Tools -->
+        <div class="section-header space-between">
+          <h2>Quick Access Tools</h2>
+          <button class="link-btn" onclick="switchTab('tools')">See All Tools &rarr;</button>
+        </div>
+        <div class="tools-pills-row">
+          <div class="tool-pill" onclick="openToolAction('split')">
+            <span class="material-symbols-rounded">straighten</span>
+            <span>Split & Extract</span>
+          </div>
+          <div class="tool-pill" onclick="openToolAction('rotate')">
+            <span class="material-symbols-rounded">rotate_right</span>
+            <span>Rotate Pages</span>
+          </div>
+          <div class="tool-pill" onclick="openToolAction('pagenumbers')">
+            <span class="material-symbols-rounded">format_paint</span>
+            <span>Page Numbers</span>
+          </div>
+          <div class="tool-pill" onclick="openToolAction('watermark')">
+            <span class="material-symbols-rounded">security</span>
+            <span>Watermark</span>
+          </div>
+          <div class="tool-pill" onclick="openToolAction('signature')">
+            <span class="material-symbols-rounded">draw</span>
+            <span>Sign Document</span>
+          </div>
+        </div>
+
+        <!-- Recently Created Section -->
+        <div class="section-header space-between">
+          <h2>Recently Created Documents</h2>
+          <button class="link-btn" onclick="switchTab('mypdfs')">View My PDFs</button>
+        </div>
+        <div id="homeRecentDocsList" class="doc-list">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- TAB 2: MY PDFS -->
+      <section id="tab-mypdfs" class="tab-pane">
+        <div class="pane-header">
+          <div>
+            <h2>My Documents</h2>
+            <p class="subtitle">Search, download, rename and manage all your generated PDFs</p>
+          </div>
+        </div>
+
+        <!-- Search and Filter Bar -->
+        <div class="filter-bar">
+          <div class="search-input-wrap">
+            <span class="material-symbols-rounded">search</span>
+            <input type="text" id="docSearchInput" placeholder="Search by document name...">
+          </div>
+          <div class="filter-pills">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="compressed">Compressed</button>
+            <button class="chip" data-filter="images">Images</button>
+            <button class="chip" data-filter="word">Word</button>
+            <button class="chip" data-filter="tools">Tools</button>
+          </div>
+        </div>
+
+        <div id="fullDocsList" class="doc-list full">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- TAB 3: TOOLS -->
+      <section id="tab-tools" class="tab-pane">
+        <div class="pane-header">
+          <div>
+            <h2>PDF Tools Directory</h2>
+            <p class="subtitle">Complete toolkit for PDF editing, manipulation, and security</p>
+          </div>
+        </div>
+
+        <div class="tools-grid">
+          <div class="tool-card" onclick="switchView('compress')">
+            <div class="tool-icon green"><span class="material-symbols-rounded">compress</span></div>
+            <div>
+              <h3>Compress PDF</h3>
+              <p>Shrink file size under 2 MB, 1 MB, or 500 KB with iterative compression.</p>
+            </div>
+          </div>
+          <div class="tool-card" onclick="switchView('imageToPdf')">
+            <div class="tool-icon purple"><span class="material-symbols-rounded">image</span></div>
+            <div>
+              <h3>Images to PDF</h3>
+              <p>Convert multiple photos into a crisp A4, Letter, or Original sized PDF.</p>
+            </div>
+          </div>
+          <div class="tool-card" onclick="switchView('wordToPdf')">
+            <div class="tool-icon navy"><span class="material-symbols-rounded">description</span></div>
+            <div>
+              <h3>Word to PDF</h3>
+              <p>Convert Microsoft Word DOC and DOCX files with preserved formatting.</p>
+            </div>
+          </div>
+          <div class="tool-card" onclick="openToolAction('merge')">
+            <div class="tool-icon orange"><span class="material-symbols-rounded">call_merge</span></div>
+            <div>
+              <h3>Merge Multiple PDFs</h3>
+              <p>Join two or more documents into a single organized PDF file.</p>
+            </div>
+          </div>
+          <div class="tool-card" onclick="openToolAction('split')">
+            <div class="tool-icon teal"><span class="material-symbols-rounded">straighten</span></div>
+            <div>
+              <h3>Split & Extract Pages</h3>
+              <p>Extract chosen page numbers or split a large document into parts.</p>
+            </div>
+          </div>
+          <div class="tool-card" onclick="openToolAction('rotate')">
+            <div class="tool-icon blue"><span class="material-symbols-rounded">rotate_right</span></div>
+            <div>
+              <h3>Rotate Pages</h3>
+              <p>Permanently rotate pages 90°, 180°, or 270° clockwise.</p>
+            </div>
+          </div>
+          <div class="tool-card" onclick="openToolAction('pagenumbers')">
+            <div class="tool-icon brown"><span class="material-symbols-rounded">format_paint</span></div>
+            <div>
+              <h3>Add Page Numbers</h3>
+              <p>Stamp customized page counters in headers or footers.</p>
+            </div>
+          </div>
+          <div class="tool-card" onclick="openToolAction('watermark')">
+            <div class="tool-icon red"><span class="material-symbols-rounded">security</span></div>
+            <div>
+              <h3>Add Watermark</h3>
+              <p>Stamp confidential, draft, or custom text diagonally across pages.</p>
+            </div>
+          </div>
+          <div class="tool-card" onclick="openToolAction('signature')">
+            <div class="tool-icon cyan"><span class="material-symbols-rounded">draw</span></div>
+            <div>
+              <h3>Digital Signature</h3>
+              <p>Draw handwritten signature and place it directly onto any PDF page.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SETTINGS -->
+      <section id="tab-settings" class="tab-pane">
+        <div class="pane-header">
+          <div>
+            <h2>Settings & Storage</h2>
+            <p class="subtitle">Preferences, theme, storage management, and privacy</p>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-card">
+            <h3><span class="material-symbols-rounded">palette</span> Appearance</h3>
+            <p>Select your preferred visual style</p>
+            <div class="theme-buttons">
+              <button class="theme-choice-btn active" id="lightThemeBtn" onclick="setAppTheme('light')">
+                <span class="material-symbols-rounded">light_mode</span> Light
+              </button>
+              <button class="theme-choice-btn" id="darkThemeBtn" onclick="setAppTheme('dark')">
+                <span class="material-symbols-rounded">dark_mode</span> Dark
+              </button>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3><span class="material-symbols-rounded">tune</span> Default Presets</h3>
+            <div class="form-row">
+              <label>Default Compression Limit:</label>
+              <select id="defaultPresetSelect" class="form-control">
+                <option value="2000000" selected>Under 2 MB (Recommended)</option>
+                <option value="1000000">Under 1 MB</option>
+                <option value="500000">Under 500 KB</option>
+                <option value="5000000">Under 5 MB</option>
+                <option value="8000000">Best Quality</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>Default Page Size:</label>
+              <select id="defaultPageSizeSelect" class="form-control">
+                <option value="A4" selected>A4 (210 x 297 mm)</option>
+                <option value="LETTER">US Letter</option>
+                <option value="A3">A3</option>
+                <option value="ORIGINAL">Original Image Dimensions</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3><span class="material-symbols-rounded">storage</span> Storage Information</h3>
+            <p id="storageStatsText">Calculating stored documents...</p>
+            <button class="btn btn-outline sm mt-3" onclick="clearWebStorage()">
+              <span class="material-symbols-rounded">cleaning_services</span>
+              <span>Clear Stored Documents Cache</span>
+            </button>
+          </div>
+
+          <div class="settings-card privacy">
+            <h3><span class="material-symbols-rounded">verified_user</span> Privacy Guarantee</h3>
+            <p>EasyPDF performs all PDF manipulations, compressions, image formatting, and signature placements <strong>entirely inside your browser</strong>. Your documents are never sent to remote servers or AI APIs.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: COMPRESS PDF (Dedicated Screen) -->
+      <section id="view-compress" class="sub-view">
+        <div class="view-header">
+          <button class="back-btn" onclick="closeSubView()">
+            <span class="material-symbols-rounded">arrow_back</span>
+          </button>
+          <h2>Compress PDF</h2>
+        </div>
+
+        <div class="view-content">
+          <div class="card intro-card">
+            <span class="material-symbols-rounded lg-icon green">speed</span>
+            <div>
+              <h3>One-Click "Compress to Under 2 MB"</h3>
+              <p>Upload any large PDF. Our iterative optimizer dynamically renders pages, adjusts image sampling, and preserves readability while shrinking size under 2 MB.</p>
+            </div>
+          </div>
+
+          <!-- Dropzone -->
+          <div class="dropzone" id="compressDropzone" onclick="document.getElementById('compressFileInput').click()">
+            <span class="material-symbols-rounded drop-icon">upload_file</span>
+            <h4>Choose a PDF or drag & drop here</h4>
+            <p>PDF files up to 100 MB</p>
+            <input type="file" id="compressFileInput" accept="application/pdf" style="display:none;">
+          </div>
+
+          <!-- Selected File Details -->
+          <div id="compressFileInfo" class="file-details-card" style="display:none;">
+            <div class="file-info-left">
+              <span class="material-symbols-rounded red">picture_as_pdf</span>
+              <div>
+                <strong id="compressFileName">document.pdf</strong>
+                <span id="compressFileSize">Original: 5.4 MB</span>
+              </div>
+            </div>
+            <button class="btn btn-outline sm" onclick="document.getElementById('compressFileInput').click()">Change</button>
+          </div>
+
+          <!-- Presets -->
+          <div class="presets-section">
+            <label class="section-label">Select Target Limit:</label>
+            <div class="preset-options">
+              <label class="preset-card active">
+                <input type="radio" name="compressPreset" value="2000000" checked>
+                <div class="preset-info">
+                  <div class="title-row">
+                    <strong>Under 2 MB</strong>
+                    <span class="popular-tag">MOST POPULAR</span>
+                  </div>
+                  <span>Ideal for email attachments, university submissions, & portals</span>
+                </div>
+              </label>
+
+              <label class="preset-card">
+                <input type="radio" name="compressPreset" value="1000000">
+                <div class="preset-info">
+                  <strong>Under 1 MB</strong>
+                  <span>High compression for strict government and visa portals</span>
+                </div>
+              </label>
+
+              <label class="preset-card">
+                <input type="radio" name="compressPreset" value="500000">
+                <div class="preset-info">
+                  <strong>Under 500 KB</strong>
+                  <span>Ultra-compact file size</span>
+                </div>
+              </label>
+
+              <label class="preset-card">
+                <input type="radio" name="compressPreset" value="5000000">
+                <div class="preset-info">
+                  <strong>Under 5 MB</strong>
+                  <span>Balanced optimization with crisp high-DPI imagery</span>
+                </div>
+              </label>
+
+              <label class="preset-card">
+                <input type="radio" name="compressPreset" value="8000000">
+                <div class="preset-info">
+                  <strong>Best Quality</strong>
+                  <span>Gentle stream optimization without downscaling</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Action Button -->
+          <button id="startCompressBtn" class="btn btn-primary full-btn" disabled onclick="executeCompression()">
+            <span class="material-symbols-rounded">speed</span>
+            <span>Compress to Under 2 MB</span>
+          </button>
+
+          <!-- Compression Progress & Results -->
+          <div id="compressionProgress" class="progress-box" style="display:none;">
+            <div class="spinner"></div>
+            <p id="compressStatusText">Running step 1 of 5 (150 DPI, 85% JPEG quality)...</p>
+          </div>
+
+          <div id="compressResultBox" class="result-box" style="display:none;">
+            <div class="result-header">
+              <span class="material-symbols-rounded check-icon">check_circle</span>
+              <h3>Compression Successful!</h3>
+            </div>
+            <p id="compressSummaryText">Your PDF has been reduced below 2 MB.</p>
+            <div class="stats-row">
+              <div class="stat-col">
+                <span class="stat-label">Original</span>
+                <span class="stat-val" id="resOriginalSize">5.4 MB</span>
+              </div>
+              <div class="stat-col">
+                <span class="stat-label">Compressed</span>
+                <span class="stat-val blue" id="resCompressedSize">1.7 MB</span>
+              </div>
+              <div class="stat-col">
+                <span class="stat-label">Reduction</span>
+                <span class="stat-val green" id="resReductionPct">-68%</span>
+              </div>
+            </div>
+            <div class="result-actions">
+              <button class="btn btn-primary" id="downloadCompressedBtn">
+                <span class="material-symbols-rounded">download</span>
+                <span>Download Compressed PDF</span>
+              </button>
+              <button class="btn btn-outline" id="previewCompressedBtn">
+                <span class="material-symbols-rounded">visibility</span>
+                <span>Preview</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: IMAGES TO PDF -->
+      <section id="view-imageToPdf" class="sub-view">
+        <div class="view-header">
+          <button class="back-btn" onclick="closeSubView()">
+            <span class="material-symbols-rounded">arrow_back</span>
+          </button>
+          <h2>Create PDF from Images</h2>
+        </div>
+
+        <div class="view-content">
+          <!-- Image upload dropzone -->
+          <div class="dropzone" id="imagesDropzone" onclick="document.getElementById('imageFileInput').click()">
+            <span class="material-symbols-rounded drop-icon">add_photo_alternate</span>
+            <h4>Select or drop images here</h4>
+            <p>JPG, PNG, WebP supported. Multiple selection allowed.</p>
+            <input type="file" id="imageFileInput" accept="image/*" multiple style="display:none;">
+          </div>
+
+          <!-- Document settings -->
+          <div class="card config-card">
+            <h3>Document Configuration</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>PDF Filename:</label>
+                <input type="text" id="imgPdfNameInput" class="form-control" value="EasyPDF_Document">
+              </div>
+              <div class="form-group">
+                <label>Page Size:</label>
+                <select id="imgPageSize" class="form-control">
+                  <option value="A4" selected>A4 (Standard)</option>
+                  <option value="LETTER">US Letter</option>
+                  <option value="A3">A3</option>
+                  <option value="ORIGINAL">Match Image Size</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Orientation:</label>
+                <select id="imgOrientation" class="form-control">
+                  <option value="PORTRAIT" selected>Portrait</option>
+                  <option value="LANDSCAPE">Landscape</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Page Margins:</label>
+                <select id="imgMargin" class="form-control">
+                  <option value="0">None (0 mm)</option>
+                  <option value="18">Narrow (6 mm)</option>
+                  <option value="36" selected>Normal (12 mm)</option>
+                  <option value="72">Wide (25 mm)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selected Images Thumbnails List -->
+          <div class="section-header space-between">
+            <h3 id="imageCountLabel">Selected Pages (0)</h3>
+            <button class="link-btn red" onclick="clearSelectedImages()">Clear All</button>
+          </div>
+          <div id="imageThumbnailsList" class="images-thumbs-grid">
+            <!-- Dynamic thumbnails -->
+          </div>
+
+          <button id="createPdfFromImagesBtn" class="btn btn-primary full-btn" disabled onclick="executeImagesToPdf()">
+            <span class="material-symbols-rounded">picture_as_pdf</span>
+            <span>Create PDF</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW: WORD TO PDF -->
+      <section id="view-wordToPdf" class="sub-view">
+        <div class="view-header">
+          <button class="back-btn" onclick="closeSubView()">
+            <span class="material-symbols-rounded">arrow_back</span>
+          </button>
+          <h2>Word to PDF Converter</h2>
+        </div>
+
+        <div class="view-content">
+          <div class="card intro-card">
+            <span class="material-symbols-rounded lg-icon navy">description</span>
+            <div>
+              <h3>DOC & DOCX Conversion Engine</h3>
+              <p>Parses XML paragraphs, styles, headings, and tables from Word documents and renders them into high-fidelity PDF pages.</p>
+            </div>
+          </div>
+
+          <div class="dropzone" id="wordDropzone" onclick="document.getElementById('wordFileInput').click()">
+            <span class="material-symbols-rounded drop-icon">upload_file</span>
+            <h4>Choose DOC or DOCX document</h4>
+            <p>Drag and drop your Word file here</p>
+            <input type="file" id="wordFileInput" accept=".docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" style="display:none;">
+          </div>
+
+          <div id="wordFileInfo" class="file-details-card" style="display:none;">
+            <div class="file-info-left">
+              <span class="material-symbols-rounded navy">description</span>
+              <div>
+                <strong id="wordFileName">document.docx</strong>
+                <span id="wordFileSize">1.2 MB</span>
+              </div>
+            </div>
+            <button class="btn btn-outline sm" onclick="document.getElementById('wordFileInput').click()">Change</button>
+          </div>
+
+          <button id="startWordConvertBtn" class="btn btn-primary full-btn" disabled onclick="executeWordToPdf()">
+            <span class="material-symbols-rounded">picture_as_pdf</span>
+            <span>Convert to PDF</span>
+          </button>
+
+          <div id="wordProgressBox" class="progress-box" style="display:none;">
+            <div class="spinner"></div>
+            <p id="wordStatusText">Parsing Word document and generating PDF pages...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: TOOL ACTION (Merge, Split, Rotate, Watermark, Signature) -->
+      <section id="view-toolAction" class="sub-view">
+        <div class="view-header">
+          <button class="back-btn" onclick="closeSubView()">
+            <span class="material-symbols-rounded">arrow_back</span>
+          </button>
+          <h2 id="toolActionTitle">PDF Tool</h2>
+        </div>
+
+        <div class="view-content" id="toolActionContent">
+          <!-- Injected dynamically based on tool type -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-btn active" data-tab="home">
+        <span class="material-symbols-rounded">home</span>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-btn" data-tab="mypdfs">
+        <span class="material-symbols-rounded">folder_open</span>
+        <span>My PDFs</span>
+      </button>
+      <button class="bottom-nav-btn" data-tab="tools">
+        <span class="material-symbols-rounded">grid_view</span>
+        <span>Tools</span>
+      </button>
+      <button class="bottom-nav-btn" data-tab="settings">
+        <span class="material-symbols-rounded">settings</span>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Global Modal Preview / Viewer -->
+  <div id="previewModal" class="modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="previewTitle">Document Preview</h3>
+        <button class="close-btn" onclick="closePreviewModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <iframe id="pdfPreviewIframe" class="pdf-iframe"></iframe>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closePreviewModal()">Close</button>
+        <button class="btn btn-primary" id="modalDownloadBtn">
+          <span class="material-symbols-rounded">download</span> Download
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

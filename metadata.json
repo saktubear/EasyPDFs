@@ -1,0 +1,8 @@
+{
+  "name": "EasyPDF",
+  "description": "Create, compress, scan, and manage your PDFs easily with high-quality on-device tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
